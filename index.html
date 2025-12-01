@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who's My Anime Character Twin?</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container-md d-flex flex-column" style="height: 100vh;">
+        <nav class="row mt-3" style="height: 10vh;">
+            <span class="col-12 col-md-10 d-flex justify-content-start align-items-center" id="title">
+                <span class="fs-2 fw-semibold">
+                    Who's My Anime Character Twin?
+                </span>
+            </span>
+            <span class="col-md-2 d-flex justify-content-end align-items-center" id="links_btn_top">
+                <!-- js will add elements here -->
+            </span>
+        </nav>
+
+        <div id="searchBday" class="mt-5 d-flex justify-content-center align-items-center flex-column">
+            <label class="d-flex align-items-center mb-2" style="width: 20rem;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-calendar-search-icon lucide-calendar-search">
+                    <path d="M16 2v4" />
+                    <path d="M21 11.75V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.25" />
+                    <path d="m22 22-1.875-1.875" />
+                    <path d="M3 10h18" />
+                    <path d="M8 2v4" />
+                    <circle cx="18" cy="18" r="3" />
+                </svg>
+                <span class="fw-meduim fs-5 ms-2">What's your Birth Day?</span>
+            </label>
+            <div class="input-group" style="width: 20rem;">
+                <select class="form-select" id="bday_month">
+                    <option selected disabled>Month</option>
+                    <option value="January">January</option>
+                    <option value="February">February</option>
+                    <option value="March">March</option>
+                    <option value="April">April</option>
+                    <option value="May">May</option>
+                    <option value="June">June</option>
+                    <option value="July">July</option>
+                    <option value="August">August</option>
+                    <option value="September">September</option>
+                    <option value="October">October</option>
+                    <option value="November">November</option>
+                    <option value="December">December</option>
+                </select>
+                <input class="form-control" type="number" id="bday_day" placeholder="Date">
+                <button class="btn btn-outline-secondary" id="search_btn">Search</button>
+            </div>
+
+        </div>
+
+        <div class="mx-auto mt-3 mb-1 fw-meduim" id="info">
+            Who's character celebrate birthday today?
+        </div>
+
+        <div class="shadow flex-grow-1 mt-4 mb-2 rounded-2 w-100 w-xxl-75 mx-auto" id="placeholder_div">
+            <div class="row h-100 g-0">
+                <div class="col-12 col-md-6 position-relative p-2">
+                    <div class="rounded-2" style="background-color: #868e96; height: 600px; width: 100%;">
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 px-2 placeholder-glow">
+                    <div class="d-flex justify-content-between align-items-center  pt-2 ">
+                        <span class="fs-1 placeholder col-8"></span>
+                    </div>
+                    <div class="fs-4 fw-semibold border-bottom pb-2 ">
+                        <span class=" placeholder col-6"></span>
+
+                    </div>
+                    <div class="mt-2 pb-2 border-bottom">
+                        <span class="fs-5 placeholder col-3"></span>
+                        <br>
+                        <span class="fs-5 ms-3 placeholder col-11"></span>
+                    </div>
+                    <div>
+                        <span class="fs-5 placeholder col-3"></span>
+                        <span class="fs-5 ms-3 mt-5 placeholder col-11"></span>
+                        <span class="fs-5 ms-3 placeholder col-11"></span>
+                        <span class="fs-5 ms-3 placeholder col-11"></span>
+                        <span class="fs-5 ms-3 placeholder col-11"></span>
+                        <span class="fs-5 ms-3 placeholder col-11"></span>
+                        <span class="fs-5 ms-3 placeholder col-11"></span>
+                        <span class="fs-5 ms-3 placeholder col-11"></span>
+                        <span class="fs-5 ms-3 placeholder col-5"></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="d-none shadow flex-grow-1 mt-4 mb-2 rounded-2 w-lg-100 w-xxl-75 mx-auto" id="details_div">
+            <div class="row h-100 g-0">
+                <div class="col-12 col-md-6 position-relative p-2">
+                    <img src="" alt="" id="character_img" class="w-100 h-100 rounded-2" style="object-fit: cover;">
+                    <span class="position-absolute bottom-0 end-0 m-3 p-2 d-flex bg-dark rounded-pill p-2 shadow">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-heart-icon lucide-heart">
+                            <path
+                                d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+                        </svg>
+                        <div class="ms-1 fw-bold" id="favoredBy"></div>
+                    </span>
+                </div>
+                <div class="col-12 col-md-6 px-2">
+                    <div class="d-flex justify-content-between align-items-center  pt-2">
+                        <span class="fs-1 fw-bold" id="fullName"></span>
+                        <a href="#" target="_blank" rel="noopener noreferrer" id="mal_link">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7a/MyAnimeList_Logo.png"
+                                class="rounded-3" height="40">
+                        </a>
+                    </div>
+                    <div class="fs-4 fw-semibold border-bottom pb-2" id="kanjiName">
+
+                    </div>
+                    <div class="mt-2 pb-2 border-bottom">
+                        <span class="fs-5 fw-bold">Nicknames</span>
+                        <br>
+                        <span class="fs-5 fw-bold ps-3 text-muted overflow-y-auto" style="max-height: 30px;"
+                            id="nicknames">
+
+                        </span>
+                    </div>
+                    <div>
+                        <span class="fs-5 fw-bold">About</span>
+                        <br>
+                        <div class="fs-5 fw-meduim ps-2 pb-2 overflow-y-auto" style="max-height: 500px;" id="about">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <span class="d-flex justify-content-center align-items-center" id="links_btn_bottom">
+
+        </span>
+
+        <footer style="height: 4vh;">
+            <p class="text-center text-muted">
+                Powered by <a href="https://jikan.moe/" target="_blank" class="text-decoration-none">Jikan
+                    API</a> and <a href="https://www.animecharactersdatabase.com/index.php" target="_blank"
+                    class="text-decoration-none">Anime Characters Database</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
